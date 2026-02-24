@@ -1,0 +1,16 @@
+url,url_length,hostname_length,path_length,num_dots,num_hyphens,num_at_signs,num_digits_in_host,num_params,has_https,path_depth,entropy,suspicious_tld,has_ip_address,num_special_chars,label
+https://www.google.com,22,14,1,2,0,0,0,0,1,0,3.278,0,0,3,0
+https://www.github.com,22,14,1,2,0,0,0,0,1,0,3.459,0,0,3,0
+https://en.wikipedia.org/wiki/Main_Page,37,16,16,2,0,0,0,0,1,2,3.789,0,0,4,0
+https://www.amazon.com/dp/B08N5WRWNW,35,14,16,2,0,0,0,0,1,2,4.156,0,0,4,0
+https://docs.python.org/3/library/re.html,39,15,19,3,0,0,0,0,1,3,3.901,0,0,5,0
+http://192.168.1.100/phishing/login.php,37,13,19,5,0,0,10,0,0,2,4.123,0,1,4,1
+http://secure-paypal-login.tk/verify,34,22,7,1,2,0,0,0,0,1,4.234,1,0,3,1
+http://amaz0n-account-update.ml/signin,36,25,7,1,2,0,1,0,0,1,4.178,1,0,3,1
+http://login.bankofamerica.com.evil.xyz/secure,44,32,7,4,0,0,0,0,0,1,4.321,1,0,3,1
+http://free-iphone15-winner.club/claim,35,23,6,1,2,0,2,0,0,1,4.289,1,0,3,1
+https://www.youtube.com/watch?v=dQw4w9WgXcQ,43,15,6,2,0,0,0,1,1,1,4.567,0,0,5,0
+https://www.reddit.com/r/programming,34,14,15,2,0,0,0,0,1,2,3.956,0,0,4,0
+http://g00gle-password-reset.gq/auth,34,24,5,1,2,0,2,0,0,1,4.198,1,0,3,1
+http://netflix-billing.top/payment,32,18,8,1,1,0,0,0,0,1,4.156,1,0,3,1
+https://www.microsoft.com/en-us/windows,37,17,15,2,1,0,0,0,1,3,3.876,0,0,4,0

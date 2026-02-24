@@ -1,0 +1,45 @@
+QR Security Scanner - System Architecture
+==========================================
+
++------------------+        +-----------------------+        +------------------+
+|                  |  HTTP  |                       |        |                  |
+|   React Frontend |------->|   FastAPI Backend      |------->|   SQLite DB      |
+|   (port 3000)    |<-------|   (port 8000)          |<-------|   (reports)      |
+|                  |  JSON  |                       |        |                  |
++------------------+        +-----------------------+        +------------------+
+        |                            |
+        |                            |
+   +----------+             +--------+--------+
+   |  jsQR    |             |  Core Modules   |
+   |  Client  |             |                 |
+   |  Decode  |             | +-------------+ |
+   +----------+             | | decoder.py  | |    +------------------+
+                            | +-------------+ |    |  External APIs   |
+                            | | content_    | |    |                  |
+                            | | parser.py   | |--->| - Google Safe    |
+                            | +-------------+ |    |   Browsing       |
+                            | | url_        | |    | - VirusTotal     |
+                            | | analyzer.py | |    | - WHOIS          |
+                            | +-------------+ |    +------------------+
+                            | | heuristics  | |
+                            | | .py         | |
+                            | +-------------+ |    +------------------+
+                            | | reputation  | |    |  ML Model        |
+                            | | .py         | |    |                  |
+                            | +-------------+ |    | RandomForest     |
+                            | | scoring_    | |--->| URL Classifier   |
+                            | | engine.py   | |    | (scikit-learn)   |
+                            | +-------------+ |    +------------------+
+                            +-----------------+
+
+Data Flow:
+  1. User uploads QR image / pastes text / uses webcam
+  2. Client-side jsQR decodes the QR payload
+  3. Payload sent to /api/scan/text or /api/scan/image
+  4. Backend classifies content type (URL, Wi-Fi, text, etc.)
+  5. URL analyzer checks redirects, SSL, WHOIS
+  6. Reputation module queries blocklists
+  7. Heuristics engine detects suspicious patterns
+  8. ML classifier predicts malicious probability
+  9. Scoring engine combines all signals into 0-100 score
+ 10. Report with verdict returned to frontend

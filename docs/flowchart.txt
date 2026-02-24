@@ -1,0 +1,77 @@
+QR Security Scanner - Analysis Flowchart
+==========================================
+
+                    +-------------------+
+                    |  User Input       |
+                    |  (Image/Text/Cam) |
+                    +--------+----------+
+                             |
+                             v
+                    +-------------------+
+                    |  QR Decode        |
+                    |  (jsQR / pyzbar)  |
+                    +--------+----------+
+                             |
+                             v
+                    +-------------------+
+                    |  Content Parser   |
+                    |  Classify payload |
+                    +--------+----------+
+                             |
+              +--------------+--------------+
+              |              |              |
+              v              v              v
+        +---------+    +---------+    +---------+
+        |  URL    |    |  Wi-Fi  |    |  Text   |
+        |  type   |    |  type   |    |  type   |
+        +----+----+    +----+----+    +----+----+
+             |              |              |
+             v              v              v
+     +-------+------+  +---+----+  +------+------+
+     | URL Analyzer |  | Check  |  | Obfuscation |
+     | - Redirects  |  | Encryp |  | Detection   |
+     | - SSL Cert   |  | tion   |  +------+------+
+     | - WHOIS      |  +---+----+         |
+     +-------+------+      |              |
+             |              |              |
+             v              |              |
+     +-------+------+      |              |
+     | Reputation   |      |              |
+     | - SafeBrowse |      |              |
+     | - VirusTotal |      |              |
+     | - Blocklist  |      |              |
+     +-------+------+      |              |
+             |              |              |
+             v              |              |
+     +-------+------+      |              |
+     | Heuristics   |      |              |
+     | - TLD check  |      |              |
+     | - Entropy    |      |              |
+     | - Keywords   |      |              |
+     | - IP check   |      |              |
+     +-------+------+      |              |
+             |              |              |
+             v              |              |
+     +-------+------+      |              |
+     | ML Classifier|      |              |
+     | RandomForest |      |              |
+     +-------+------+      |              |
+             |              |              |
+             +--------------+--------------+
+                            |
+                            v
+                   +--------+--------+
+                   | Scoring Engine  |
+                   | Weighted combo  |
+                   | of all signals  |
+                   +--------+--------+
+                            |
+                            v
+                   +--------+--------+
+                   | Security Report |
+                   | Score: 0-100    |
+                   | Verdict:        |
+                   |  SAFE/CAUTION/  |
+                   |  SUSPICIOUS/    |
+                   |  DANGEROUS      |
+                   +-----------------+

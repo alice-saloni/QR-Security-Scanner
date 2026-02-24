@@ -1,0 +1,77 @@
+{
+  "payload": "https://www.google.com",
+  "content_type": "url",
+  "metadata": {
+    "url": "https://www.google.com"
+  },
+  "url_analysis": {
+    "url": "https://www.google.com",
+    "hostname": "www.google.com",
+    "scheme": "https",
+    "path": "/",
+    "redirects": {
+      "redirect_chain": [],
+      "final_url": "https://www.google.com/",
+      "redirect_count": 0,
+      "status_code": 200
+    },
+    "headers": {
+      "status_code": 200,
+      "headers": {
+        "content-type": "text/html; charset=UTF-8"
+      }
+    },
+    "ssl": {
+      "is_valid": true,
+      "issuer": "Google Trust Services LLC",
+      "expires": "2025-06-15T00:00:00+00:00",
+      "days_remaining": 180
+    },
+    "whois": {
+      "creation_date": "1997-09-15 04:00:00",
+      "domain_age_days": 9950,
+      "registrar": "MarkMonitor Inc."
+    }
+  },
+  "reputation": {
+    "checks": {
+      "google_safe_browsing": { "is_flagged": false, "source": "google_safe_browsing" },
+      "virustotal": { "is_flagged": false, "source": "virustotal" },
+      "local_blocklist": { "is_flagged": false, "source": "local_blocklist" }
+    },
+    "reputation_score": 0,
+    "is_malicious": false
+  },
+  "heuristics": {
+    "suspicious_tld": false,
+    "ip_address_url": false,
+    "excessive_subdomains": false,
+    "phishing_keywords": [],
+    "high_entropy": false,
+    "obfuscated_content": [],
+    "long_url": false,
+    "url_entropy_value": 3.278,
+    "heuristic_score": 0
+  },
+  "ml_prediction": {
+    "prediction": 0,
+    "probability": 0.02,
+    "label": "benign"
+  },
+  "score": {
+    "final_score": 0.4,
+    "verdict": "SAFE",
+    "breakdown": {
+      "reputation_score": 0.0,
+      "heuristic_score": 0.0,
+      "url_analysis_score": 0.0,
+      "ml_score": 2.0
+    },
+    "weights": {
+      "reputation": 0.3,
+      "heuristics": 0.3,
+      "url_analysis": 0.2,
+      "ml_prediction": 0.2
+    }
+  }
+}
